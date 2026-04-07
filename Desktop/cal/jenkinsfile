@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Compiling Calculator Program...'
+                sh 'javac Calculator.java'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                echo 'Running Calculator Program...'
+                sh 'echo "10 5 +" | java Calculator'
+            }
+        }
+
+    }
+}
